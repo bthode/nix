@@ -658,6 +658,28 @@
                         cd "$(git rev-parse --show-toplevel)"
                       }
                     ''
+                    + lib.optionalString (!isWork) ''
+
+                      # LastPass pickers: fzf over `lpass ls`, act on the chosen entry's id.
+                      _lp_pick() {
+                        lpass ls | fzf | sed -nE 's/.*\[id: ([0-9]+)\]$/\1/p'
+                      }
+                      lp()      { local id=$(_lp_pick); [[ -n $id ]] && lpass show -c -p "$id"; }
+                      lp.user() { local id=$(_lp_pick); [[ -n $id ]] && lpass show -c --username "$id"; }
+                      lp.show() { local id=$(_lp_pick); [[ -n $id ]] && lpass show "$id"; }
+                      lp.edit() { local id=$(_lp_pick); [[ -n $id ]] && lpass edit "$id"; }
+                      lp.open() { local id=$(_lp_pick); [[ -n $id ]] && open "$(lpass show --url "$id")"; }
+                      alias lp.view=lp.show
+
+                      # Copy password, print username, open URL.
+                      lp.invoke() {
+                        local id=$(_lp_pick)
+                        [[ -n $id ]] || return
+                        lpass show -c -p "$id"
+                        lpass show --username "$id"
+                        open "$(lpass show --url "$id")"
+                      }
+                    ''
                     + lib.optionalString isWork ''
 
                       if [ -f "/Users/${username}/.github-pat" ]; then
