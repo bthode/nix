@@ -192,7 +192,7 @@
                     hyperfine
                     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
                     herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
-                    jetbrains.idea
+                    intellij-idea
                     jless
                     just
                     lazygit

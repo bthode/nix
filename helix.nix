@@ -27,7 +27,7 @@ let
       lockFile = "${helix-steel}/Cargo.lock";
       outputHashes = {
         # steel-core, steel-derive, steel-doc, etc. all come from the same git rev
-        "steel-core-0.8.3" = "sha256-nROtDQOU9MEBiZaw3f7rvHV+xC4lcLC3wC+fxJTVBfA=";
+        "steel-core-0.8.3" = "sha256-ETDGInP3De6Xkkmwd64fh9YP9MsGL0h/c9se2j24fgo=";
       };
     };
 
